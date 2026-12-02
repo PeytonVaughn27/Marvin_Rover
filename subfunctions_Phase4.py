@@ -1058,12 +1058,12 @@ def simulate_rover(rover,planet,experiment,end_event):
     events = end_of_mission_event(end_event) # stopping criteria
     
     sol = solve_ivp(fun, t_span, y0, method = 'BDF', events=events, max_step=1.0) #t_eval=(np.linspace(0, 3000, 1000)))  # need a stiff solver like BDF
-    if sol.t[-1] == max(t_span):
-        print("Simulation reached the maximum time span.")
-    elif sol.y[1,-1] == end_event['max_distance']:
-        print("Simulation reached the maximum distance.")
-    else:
-        print("Simulation ended because the velocity was zero.")
+    #if sol.t[-1] == max(t_span):
+    #    print("Simulation reached the maximum time span.")
+    #elif sol.y[1,-1] == end_event['max_distance']:
+    #    print("Simulation reached the maximum distance.")
+    #else:
+    #    print("Simulation ended because the velocity was zero.")
         
     # extract necessary data
     v_max = max(sol.y[0,:])
