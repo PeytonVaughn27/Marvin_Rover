@@ -1793,6 +1793,7 @@ def constraints_edl_system(x,edl_system,planet,mission_events,tmax,experiment,en
     # CONSTRUCT THE CONSTRAINT LIST
     # **
     c=[constraint_distance, constraint_strength, constraint_velocity, constraint_cost, constraint_battery]
+    # print('Constraints: distance = {:10.4f}, strength = {:10.4f}, velocity = {:10.4f}, cost = {:10.4f}, battery = {:10.4f}'.format(constraint_distance, constraint_strength, constraint_velocity, constraint_cost, constraint_battery))
     
     return np.array(c)
 

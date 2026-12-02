@@ -37,7 +37,7 @@ experiment, end_event = experiment1()
 
 # constraints
 max_rover_velocity = -1  # this is during the landing phase
-min_strength=40000
+min_strength= 40000
 max_cost = 7.2e6
 max_batt_energy_per_meter = edl_system['rover']['power_subsys']['battery']['capacity']/1000
 
@@ -59,7 +59,7 @@ max_batt_energy_per_meter = edl_system['rover']['power_subsys']['battery']['capa
 bounds = Bounds([14, 0.2, 250, 0.05, 100], [19, 0.7, 800, 0.12, 290])
 
 # initial guess
-x0 = np.array([16.489302, .513522, 274.026311, 0.054251, 285.208487]) 
+x0 = np.array([14.577993, 0.565891, 251.147930, 0.052382, 243.792193]) 
 
 # lambda for the objective function
 
@@ -113,18 +113,18 @@ def callbackF(Xi):  # this is for SLSQP reporting during optimization
 
 ###############################################################################
 # call the SLSQP optimizer ---------------------------------------------------#
-options = {'maxiter':14,
-            'disp' : True}
-res = minimize(obj_f, x0, method='SLSQP', constraints=ineq_cons, bounds=bounds, 
-                options=options, callback=callbackF)
+# options = {'maxiter':15,
+#             'disp' : True}
+# res = minimize(obj_f, x0, method='SLSQP', constraints=ineq_cons, bounds=bounds, 
+#                 options=options, callback=callbackF)
 # end call to the SLSQP optimizer --------------------------------------------#
 ###############################################################################
 
 ###############################################################################
 # # call the differential evolution optimizer ----------------------------------#
-# popsize=10 # define the population size
-# maxiter= 30 # define the maximum number of iterations
-# res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False, init= 'sobol') 
+popsize=10 # define the population size
+maxiter= 60 # define the maximum number of iterations
+res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False, init= 'sobol', x0 = x0) 
 # # end call the differential evolution optimizer ------------------------------#
 ###############################################################################
 
@@ -155,6 +155,7 @@ c = constraints_edl_system(res.x,edl_system,planet,mission_events,tmax,experimen
                            max_batt_energy_per_meter)
 
 feasible = np.max(c - np.zeros(len(c))) <= 0
+print(feasible)
 if feasible:
     xbest = res.x
     fbest = res.fun
