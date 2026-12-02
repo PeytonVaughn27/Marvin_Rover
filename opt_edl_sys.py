@@ -59,7 +59,7 @@ max_batt_energy_per_meter = edl_system['rover']['power_subsys']['battery']['capa
 bounds = Bounds([14, 0.2, 250, 0.05, 100], [19, 0.7, 800, 0.12, 290])
 
 # initial guess
-x0 = np.array([19, .7, 300, 0.07, 230.0]) 
+x0 = np.array([16.489302, .513522, 274.026311, 0.054251, 285.208487]) 
 
 # lambda for the objective function
 
@@ -113,38 +113,38 @@ def callbackF(Xi):  # this is for SLSQP reporting during optimization
 
 ###############################################################################
 # call the SLSQP optimizer ---------------------------------------------------#
-# options = {'maxiter': 20,
-#             'disp' : True}
-# res = minimize(obj_f, x0, method='SLSQP', constraints=ineq_cons, bounds=bounds, 
-#                 options=options, callback=callbackF)
+options = {'maxiter':14,
+            'disp' : True}
+res = minimize(obj_f, x0, method='SLSQP', constraints=ineq_cons, bounds=bounds, 
+                options=options, callback=callbackF)
 # end call to the SLSQP optimizer --------------------------------------------#
 ###############################################################################
 
 ###############################################################################
 # # call the differential evolution optimizer ----------------------------------#
 # popsize=10 # define the population size
-# maxiter=1 # define the maximum number of iterations
-# res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False) 
+# maxiter= 30 # define the maximum number of iterations
+# res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False, init= 'sobol') 
 # # end call the differential evolution optimizer ------------------------------#
 ###############################################################################
 
 ###############################################################################
 # call the COBYLA optimizer --------------------------------------------------#
-cobyla_bounds = [[14, 19], [0.2, 0.7], [250, 800], [0.05, 0.12], [100, 290]]
-#construct the bounds in the form of constraints
-cons_cobyla = []
-for factor in range(len(cobyla_bounds)):
-    lower, upper = cobyla_bounds[factor]
-    l = {'type': 'ineq',
-          'fun': lambda x, lb=lower, i=factor: x[i] - lb}
-    u = {'type': 'ineq',
-          'fun': lambda x, ub=upper, i=factor: ub - x[i]}
-    cons_cobyla.append(l)
-    cons_cobyla.append(u)
-    cons_cobyla.append(ineq_cons)  # the rest of the constraints
-options = {'maxiter': 20, 
-            'disp' : True}
-res = minimize(obj_f, x0, method='COBYLA', constraints=cons_cobyla, options=options)
+# cobyla_bounds = [[14, 19], [0.2, 0.7], [250, 800], [0.05, 0.12], [100, 290]]
+# #construct the bounds in the form of constraints
+# cons_cobyla = []
+# for factor in range(len(cobyla_bounds)):
+#     lower, upper = cobyla_bounds[factor]
+#     l = {'type': 'ineq',
+#           'fun': lambda x, lb=lower, i=factor: x[i] - lb}
+#     u = {'type': 'ineq',
+#           'fun': lambda x, ub=upper, i=factor: ub - x[i]}
+#     cons_cobyla.append(l)
+#     cons_cobyla.append(u)
+#     cons_cobyla.append(ineq_cons)  # the rest of the constraints
+# options = {'maxiter': 20, 
+#             'disp' : True}
+# res = minimize(obj_f, x0, method='COBYLA', constraints=cons_cobyla, options=options)
 # end call to the COBYLA optimizer -------------------------------------------#
 ###############################################################################
 

@@ -11,6 +11,6 @@ experiment, end_event = experiment1()
 mission_events = define_mission_events()
 tmax = 5000
 
-#simulate_rover(rover,planet,experiment, end_event)
-[time_edl_run,_,edl_system] = simulate_edl(edl_system, planet, mission_events, tmax, True)
-print([time_edl_run,_,edl_system])
+simulate_rover(rover,planet,experiment, end_event)
+# [time_edl_run,_,edl_system] = simulate_edl(edl_system, planet, mission_events, tmax, True)
+# print([time_edl_run,_,edl_system])
