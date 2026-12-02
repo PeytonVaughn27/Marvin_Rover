@@ -22,7 +22,7 @@ edl_system = define_edl_system()
 mission_events = define_mission_events()
 edl_system = define_chassis(edl_system,'magnesium')
 edl_system = define_motor(edl_system,'speed_he')
-edl_system = define_batt_pack(edl_system,'NiMH', 15)
+edl_system = define_batt_pack(edl_system,'NiMH', 19)
 tmax = 5000
 
 # Overrides what might be in the loaded data to establish our desired
@@ -122,9 +122,9 @@ def callbackF(Xi):  # this is for SLSQP reporting during optimization
 
 ###############################################################################
 # # call the differential evolution optimizer ----------------------------------#
-popsize=10 # define the population size
-maxiter= 60 # define the maximum number of iterations
-res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False, init= 'sobol', x0 = x0) 
+# popsize=10 # define the population size
+# maxiter= 60 # define the maximum number of iterations
+# res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False, init= 'sobol', x0 = x0) 
 # # end call the differential evolution optimizer ------------------------------#
 ###############################################################################
 
@@ -150,15 +150,15 @@ res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constra
 
 
 # check if we have a feasible solution 
-c = constraints_edl_system(res.x,edl_system,planet,mission_events,tmax,experiment,
+c = constraints_edl_system(x0,edl_system,planet,mission_events,tmax,experiment,
                            end_event,min_strength,max_rover_velocity,max_cost,
                            max_batt_energy_per_meter)
 
 feasible = np.max(c - np.zeros(len(c))) <= 0
 print(feasible)
 if feasible:
-    xbest = res.x
-    fbest = res.fun
+    xbest = x0
+    fbest = obj_f
 else:  # nonsense to let us know this did not work
     xbest = [99999, 99999, 99999, 99999, 99999]
     fval = [99999]

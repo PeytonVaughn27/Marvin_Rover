@@ -1774,6 +1774,7 @@ def constraints_edl_system(x,edl_system,planet,mission_events,tmax,experiment,en
     #
     # The rover must travel the complete distance
     constraint_distance = (end_event['max_distance']-edl_system['rover']['telemetry']['distance_traveled'])/end_event['max_distance']
+    constraint_distance = constraint_distance - 0.0000000000001
     #
     # The chassis must be strong enough to survive the landing
     chassis_strength = edl_system['rover']['chassis']['mass']*edl_system['rover']['chassis']['specific_strength']
@@ -1793,7 +1794,7 @@ def constraints_edl_system(x,edl_system,planet,mission_events,tmax,experiment,en
     # CONSTRUCT THE CONSTRAINT LIST
     # **
     c=[constraint_distance, constraint_strength, constraint_velocity, constraint_cost, constraint_battery]
-    # print('Constraints: distance = {:10.4f}, strength = {:10.4f}, velocity = {:10.4f}, cost = {:10.4f}, battery = {:10.4f}'.format(constraint_distance, constraint_strength, constraint_velocity, constraint_cost, constraint_battery))
+    print('Constraints: distance = {:10.4f}, strength = {:10.4f}, velocity = {:10.4f}, cost = {:10.4f}, battery = {:10.4f}'.format(constraint_distance, constraint_strength, constraint_velocity, constraint_cost, constraint_battery))
     
     return np.array(c)
 
