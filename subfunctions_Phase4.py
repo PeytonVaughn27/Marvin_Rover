@@ -992,8 +992,8 @@ def end_of_mission_event(end_event):
     """
     
     mission_distance = end_event['max_distance']
-    mission_max_time = end_event['max_time']
-    mission_min_velocity = end_event['min_velocity']
+    mission_max_time = end_event['max_time'] #we too slow
+    mission_min_velocity = end_event['min_velocity'] #this will occur if we fail to go up hill
     
     # Assume that y[1] is the distance traveled
     distance_left = lambda t,y: mission_distance - y[1]
